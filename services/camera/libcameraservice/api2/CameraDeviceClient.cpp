@@ -110,7 +110,7 @@ CameraDeviceClient::CameraDeviceClient(const sp<CameraService>& cameraService,
     mOverrideForPerfClass(overrideForPerfClass) {
 
     char value[PROPERTY_VALUE_MAX];
-    property_get("persist.vendor.camera.privapp.list", value, "");
+    property_get("persist.vendor.camera.privapp.list", value, "com.oplus.camera");
     String16 packagelist(value);
     if (packagelist.contains(clientPackageName.string())) {
         mPrivilegedClient = true;

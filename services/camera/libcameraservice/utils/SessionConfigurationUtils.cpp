@@ -213,8 +213,18 @@ bool roundBufferDimensionNearest(int32_t width, int32_t height,
     // Avoid roundBufferDimensionsNearest for privileged client YUV streams to meet the AIDE2
     // requirement. AIDE2 is vendor enhanced feature which requires special resolutions and
     // those are not populated in static capabilities.
-    if (isPriviledgedClient == true &&
-        (format == HAL_PIXEL_FORMAT_YCbCr_420_888 || format == HAL_PIXEL_FORMAT_BLOB)) {
+    char privAppProp[PROPERTY_VALUE_MAX] = {0};
+    property_get("persist.vendor.camera.privapp.list", privAppProp, "com.oplus.camera");
+    bool oplusMultiVideoCustomSize =
+        format == HAL_PIXEL_FORMAT_YCbCr_420_888 &&
+        ((width == 640 && height == 368) || (width == 432 && height == 240) ||
+         (width == 640 && height == 720) || (width == 960 && height == 1080) ||
+         (width == 464 && height == 464) || (width == 320 && height == 320));
+    bool oplusTuningStream = isPriviledgedClient == true &&
+        (format == HAL_PIXEL_FORMAT_YV12 || oplusMultiVideoCustomSize);
+    bool vendorPrivApp = privAppProp[0] != '\0';
+    if (oplusTuningStream || (isPriviledgedClient == true && vendorPrivApp &&
+        (format == HAL_PIXEL_FORMAT_YCbCr_420_888 || format == HAL_PIXEL_FORMAT_BLOB))) {
         ALOGI("Bypass roundBufferDimensionNearest for privilegedClient YUV streams "
               "width %d height %d for format %d",
               width, height, format);

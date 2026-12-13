@@ -53,7 +53,7 @@ cc_binary {
     // TO ENABLE 64-BIT MEDIASERVER ON MIXED 32/64-BIT DEVICES, COMMENT
     // OUT THE FOLLOWING LINE:
     // ****************************************************************
-    compile_multilib: "prefer32",
+    // compile_multilib: "prefer32",
 
     init_rc: ["mediaserver.rc"],
 
