@@ -1918,6 +1918,8 @@ Status CameraService::connectHelper(const sp<CALLBACK>& cameraCb, const String8&
                     "Unable to get camera device \"%s\" facing", cameraId.string());
         }
 
+        property_set("oplus.camera.packname", clientName8.string());
+
         sp<BasicClient> tmp = nullptr;
         bool overrideForPerfClass = SessionConfigurationUtils::targetPerfClassPrimaryCamera(
                 mPerfClassPrimaryCameraIds, cameraId.string(), targetSdkVersion);
